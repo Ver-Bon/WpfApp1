@@ -1,0 +1,186 @@
+﻿<Window x:Class="WpfApp1.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Воинский учёт — Администратор" Height="740" Width="1320"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="#FFFFFF">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#2E7D32">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal"
+                            VerticalAlignment="Center" Margin="20,0,0,0">
+                    <TextBlock Text="🎖️" FontSize="28" VerticalAlignment="Center"/>
+                    <TextBlock Text="Воинский учёт" FontSize="20" FontWeight="Bold"
+                               Foreground="White" VerticalAlignment="Center" Margin="10,0,20,0"/>
+                    <TextBlock FontSize="16" Foreground="White" VerticalAlignment="Center"
+                               Text="— Администратор"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal"
+                            VerticalAlignment="Center" Margin="0,0,20,0">
+                    <TextBlock x:Name="TbUser" Foreground="White" VerticalAlignment="Center"
+                               Margin="0,0,15,0"/>
+                    <Button Content="Отчёт" Height="32" Width="90" Background="#FFB300"
+                            Foreground="White" FontWeight="Bold" BorderThickness="0"
+                            Cursor="Hand" Click="BtnReport_Click" Margin="0,0,10,0"/>
+                    <Button Content="Выход" Height="32" Width="90" Background="White"
+                            Foreground="#2E7D32" FontWeight="Bold" BorderThickness="0"
+                            Cursor="Hand" Click="BtnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="10">
+            <TabItem Header="Призывники">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Поиск (ФИО):" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TbSearchConscripts" Width="220" Height="30"
+                                 VerticalContentAlignment="Center"
+                                 TextChanged="TbSearchConscripts_TextChanged"/>
+                        <Button Content="Добавить" Height="30" Margin="15,0,0,0" Padding="12,0"
+                                Background="#2E7D32" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" Click="BtnAddConscript_Click"/>
+                        <Button Content="Изменить" Height="30" Margin="8,0,0,0" Padding="12,0"
+                                Click="BtnEditConscript_Click"/>
+                        <Button Content="В архив" Height="30" Margin="8,0,0,0" Padding="12,0"
+                                Click="BtnArchiveConscript_Click"/>
+                        <Button Content="Обновить" Height="30" Margin="8,0,0,0" Padding="12,0"
+                                Click="BtnRefreshConscripts_Click"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" x:Name="DgConscripts" AutoGenerateColumns="False"
+                              IsReadOnly="True" CanUserAddRows="False"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ConscriptID}" Width="50"/>
+                            <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="120"/>
+                            <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="100"/>
+                            <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName}" Width="120"/>
+                            <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="130"/>
+                            <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="*"/>
+                            <DataGridTextColumn Header="Образование" Binding="{Binding Education}" Width="150"/>
+                            <DataGridTextColumn Header="Семейное положение" Binding="{Binding Marital}" Width="150"/>
+                            <DataGridTextColumn Header="Категория" Binding="{Binding Fitness}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Повестки">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TbSearchSummons" Width="200" Height="30"
+                                 VerticalContentAlignment="Center"
+                                 TextChanged="TbSearchSummons_TextChanged"/>
+                        <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="15,0,5,0"/>
+                        <ComboBox x:Name="CbStatusFilter" Width="160" Height="30"
+                                  SelectionChanged="CbStatusFilter_SelectionChanged"/>
+                        <Button Content="Сформировать повестку" Height="30" Margin="15,0,0,0"
+                                Padding="12,0" Background="#2E7D32" Foreground="White"
+                                BorderThickness="0" Cursor="Hand"
+                                Click="BtnAddSummon_Click"/>
+                        <Button Content="Обновить" Height="30" Margin="8,0,0,0" Padding="12,0"
+                                Click="BtnRefreshSummons_Click"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" x:Name="DgSummons" AutoGenerateColumns="False"
+                              IsReadOnly="True" CanUserAddRows="False"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              SelectionMode="Single" SelectionChanged="DgSummons_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding SummonID}" Width="50"/>
+                            <DataGridTextColumn Header="Номер" Binding="{Binding Number}" Width="130"/>
+                            <DataGridTextColumn Header="Призывник" Binding="{Binding FIO}" Width="*"/>
+                            <DataGridTextColumn Header="Дата выдачи" Binding="{Binding IssueDate, StringFormat=dd.MM.yyyy}" Width="110"/>
+                            <DataGridTextColumn Header="Дата явки" Binding="{Binding AppearanceDate, StringFormat=dd.MM.yyyy}" Width="110"/>
+                            <DataGridTextColumn Header="Дней до явки" Binding="{Binding DaysLeft}" Width="110"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="110"/>
+                            <DataGridTextColumn Header="Причина" Binding="{Binding Reason}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal"
+                                HorizontalAlignment="Right" Margin="0,10,0,0">
+                        <TextBlock Text="Новый статус:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <ComboBox x:Name="CbNewStatus" Width="180" Height="32"/>
+                        <Button Content="Применить" Height="32" Width="130" Margin="10,0,0,0"
+                                Background="#1976D2" Foreground="White" FontWeight="Bold"
+                                BorderThickness="0" Cursor="Hand"
+                                Click="BtnApplyStatus_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Комиссии">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="360"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.ColumnSpan="2" Text="Решения призывных комиссий"
+                               FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <DataGrid Grid.Row="1" x:Name="DgCommissions" AutoGenerateColumns="False"
+                              IsReadOnly="True" CanUserAddRows="False"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              SelectionMode="Single" SelectionChanged="DgCommissions_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding CommissionID}" Width="50"/>
+                            <DataGridTextColumn Header="Протокол" Binding="{Binding ProtocolNumber}" Width="130"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding CommissionDate, StringFormat=dd.MM.yyyy}" Width="110"/>
+                            <DataGridTextColumn Header="Призывник" Binding="{Binding FIO}" Width="*"/>
+                            <DataGridTextColumn Header="Решение" Binding="{Binding Decision}" Width="*"/>
+                            <DataGridCheckBoxColumn Header="Утв." Binding="{Binding IsApproved}" Width="60"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Column="1" Grid.Row="1" Margin="15,0,0,0">
+                        <TextBlock Text="Карточка решения" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock Text="Протокол" Foreground="#666" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TbProtocol" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock Text="Дата комиссии" Foreground="#666" Margin="0,0,0,3"/>
+                        <DatePicker x:Name="DpCommissionDate" Height="30" Margin="0,0,0,8"/>
+                        <TextBlock Text="Призывник" Foreground="#666" Margin="0,0,0,3"/>
+                        <ComboBox x:Name="CbCommissionConscript" Height="30" Margin="0,0,0,8"
+                                  DisplayMemberPath="Display"/>
+                        <TextBlock Text="Решение" Foreground="#666" Margin="0,0,0,3"/>
+                        <ComboBox x:Name="CbDecision" Height="30" Margin="0,0,0,15">
+                            <ComboBoxItem Content="Призвать на военную службу"/>
+                            <ComboBoxItem Content="Предоставить отсрочку по учёбе"/>
+                            <ComboBoxItem Content="Предоставить отсрочку по семейным обстоятельствам"/>
+                            <ComboBoxItem Content="Освободить от призыва"/>
+                            <ComboBoxItem Content="Направить на дополнительное обследование"/>
+                            <ComboBoxItem Content="Зачислить в запас"/>
+                        </ComboBox>
+                        <Button Content="Новое решение" Height="36" Background="#2E7D32"
+                                Foreground="White" FontWeight="Bold" BorderThickness="0"
+                                Cursor="Hand" Click="BtnNewCommission_Click" Margin="0,0,0,8"/>
+                        <Button Content="Сохранить" Height="36" Background="#1976D2"
+                                Foreground="White" FontWeight="Bold" BorderThickness="0"
+                                Cursor="Hand" Click="BtnSaveCommission_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

@@ -1,0 +1,33 @@
+﻿<Window x:Class="WpfApp1.SummonEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Формирование повестки" Height="500" Width="480"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Background="White" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="Новая повестка" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+            <TextBlock Text="Номер повестки" Foreground="#666" Margin="0,0,0,3"/>
+            <TextBox x:Name="TbNumber" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock Text="Призывник" Foreground="#666" Margin="0,0,0,3"/>
+            <ComboBox x:Name="CbConscript" Height="30" Margin="0,0,0,10" DisplayMemberPath="Display"/>
+            <TextBlock Text="Дата выдачи" Foreground="#666" Margin="0,0,0,3"/>
+            <DatePicker x:Name="DpIssue" Height="30" Margin="0,0,0,10"/>
+            <TextBlock Text="Дата явки" Foreground="#666" Margin="0,0,0,3"/>
+            <DatePicker x:Name="DpAppearance" Height="30" Margin="0,0,0,10"/>
+            <TextBlock Text="Причина вызова" Foreground="#666" Margin="0,0,0,3"/>
+            <TextBox x:Name="TbReason" Height="60" TextWrapping="Wrap"
+                     AcceptsReturn="True" VerticalContentAlignment="Top"
+                     VerticalScrollBarVisibility="Auto"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Отмена" Width="110" Height="36" Margin="0,0,10,0" Click="BtnCancel_Click"/>
+            <Button Content="Сформировать" Width="150" Height="36" Background="#2E7D32"
+                    Foreground="White" FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                    Click="BtnSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
